@@ -23,3 +23,13 @@ test('rejects non-positive and fractional bag counts', () => {
   assert.throws(() => priceOrder(0), RangeError);
   assert.throws(() => priceOrder(2.5), RangeError);
 });
+
+test('exactly 10 bags gets 10% discount (boundary)', () => {
+  const order = priceOrder(10);
+  assert.equal(order.discountPercent, 10);
+});
+
+test('exactly 25 bags gets 20% discount (boundary)', () => {
+  const order = priceOrder(25);
+  assert.equal(order.discountPercent, 20);
+});
