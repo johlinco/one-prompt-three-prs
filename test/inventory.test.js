@@ -21,3 +21,11 @@ test('report is sorted scarcest first', () => {
   ]);
   assert.deepEqual(report.map((r) => r.sku), ['B', 'A']);
 });
+
+test('zero-stock item appears on restock report (regression)', () => {
+  const report = restockReport([
+    { sku: 'GUA-1', name: 'Guatemala Antigua', onHand: 0, parLevel: 24 },
+  ]);
+  assert.equal(report.length, 1);
+  assert.equal(report[0].sku, 'GUA-1');
+});
